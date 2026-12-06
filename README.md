@@ -1,3 +1,5 @@
+[![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01) [![rank](https://make.fun/badge/token-radar-01/intonebaby857/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01) [![reward](https://make.fun/badge/token-radar-01/intonebaby857/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01)
+
 # Token Launch Radar
 
 A program that reads a sealed DefiLlama snapshot (758 protocols, 2026-11-14),
