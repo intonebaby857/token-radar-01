@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub" id="subtitle">Which pre-token protocol is worth farming next — and what to do about it.</p>
+  </div>
+  <div class="badges" id="badges"></div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filters">
+    <label>Search <input id="q" type="search" placeholder="Protocol name or slug" autocomplete="off"></label>
+    <label>Category <select id="category"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label>Min TVL <select id="minTvl">
+      <option value="0">Any TVL</option>
+      <option value="100000000">$100M+</option>
+      <option value="50000000">$50M+</option>
+      <option value="10000000">$10M+</option>
+    </select></label>
+    <label>Sort by <select id="sort">
+      <option value="rank">Rank</option>
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="age">Age</option>
+    </select></label>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <section class="panel">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th>Chains</th>
+          <th data-sort="tvl">TVL</th>
+          <th data-sort="change">7d</th>
+          <th data-sort="age">Age</th>
+          <th data-sort="implied">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click a row to open its farm plan. “Records no token” means the snapshot records no token for that protocol — it is not proof that none exists.</p>
+  </section>
+
+  <section class="panel detail" id="detail" hidden>
+    <div class="detail-head">
+      <h2 id="detailTitle"></h2>
+      <button id="detailClose" type="button">Close</button>
+    </div>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Live tokens, kept apart</h2>
+    <p class="sub">These protocols already trade, so the board shows the market's own value for them instead of a model value. They are not ranked and never outrank a pre-token protocol here.</p>
+    <table id="live">
+      <thead>
+        <tr><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>Market cap</th><th>7d</th></tr>
+      </thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </section>
+
+  <footer class="method">
+    <h2>How the value is worked out</h2>
+    <p id="method"></p>
+    <p>Implied value is this entry's own claim, never one the data source makes. It does not predict whether or when a token is issued. Values follow only from the snapshot's own figures: TVL, seven-day change, and how long the protocol has run with no token recorded.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
